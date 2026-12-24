@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Une surprise sous la lune</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+      background: #10172b;
+      font-family: sans-serif;
+    }
+
+    .scene {
+      position: relative;
+      width: min(900px, 96vw);
+    }
+
+    .main-image,
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    /* Position du bouton transparent au-dessus de la lune.
+       Tu peux ajuster top et right si nécessaire. */
+    .moon-button {
+      position: absolute;
+      top: 3%;
+      left: 5%;
+      width: 9%;
+      aspect-ratio: 1;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .moon-button:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 5px;
+    }
+
+    .reveal {
+      display: none;
+      margin-top: 14px;
+    }
+
+    .reveal.visible {
+      display: block;
+    }
+
+    .hint {
+      color: white;
+      text-align: center;
+      margin: 10px 0 0;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="scene">
+    <img
+      class="main-image"
+      src="chateauprague.png"
+      alt="Illustration poétique de la cité"
+    >
+
+    <button
+      class="moon-button"
+      id="moon"
+      type="button"
+      aria-label="Révéler la surprise sous la lune"
+      aria-expanded="false"
+    ></button>
+
+    <div class="reveal" id="hiddenImage">
+      <video id="hiddenVideo" controls playsinline preload="metadata">
+        <source src="LeDiableAuCorps.mp4" type="video/mp4">
+        Ton navigateur ne peut pas lire cette vidéo.
+      </video>
+    </div>
+
+    <p class="hint">« Quel astre, touché sans bruit, fait chanter l’or caché des secrets ? »</p>
+  </main>
+
+  <script>
+    const button = document.getElementById("moon");
+    const hiddenImage = document.getElementById("hiddenImage");
+    const video = document.getElementById("hiddenVideo");
+
+    button.addEventListener("click", () => {
+      // Si la vidéo est déjà affichée, la masquer et l’arrêter.
+      if (hiddenImage.classList.contains("visible")) {
+        hiddenImage.classList.remove("visible");
+        button.setAttribute("aria-expanded", "false");
+        video.pause();
+        video.currentTime = 0;
+        return;
+      }
+
+      const enteredPassword = prompt("Mot de passe :");
+
+      // Accepte « prague », « Prague » ou « PRAGUE ».
+      if (
+        enteredPassword !== null &&
+        enteredPassword.trim().toLowerCase() === "prague"
+      ) {
+        hiddenImage.classList.add("visible");
+        button.setAttribute("aria-expanded", "true");
+
+        // Le navigateur peut demander à la personne d’appuyer sur Lecture.
+        video.play().catch(() => {});
+      } else if (enteredPassword !== null) {
+        alert("Mot de passe incorrect.");
+      }
+    });
+  </script>
+</body>
+</html>
+
